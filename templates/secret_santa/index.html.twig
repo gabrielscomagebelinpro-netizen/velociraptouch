@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Secret Santa — Les Vélociraptouch{% endblock %}
+
+{% block body %}
+<main id="contenu" tabindex="-1" class="admin-page-main secret-santa-page secret-santa-public">
+    <div class="page-topbar">
+        <p class="eyebrow">Le cadeau surprise du collectif</p>
+        {% if is_granted('ROLE_ADMIN') %}<a class="button button-outline page-back" href="{{ path('admin_secret_santa') }}">Gérer le Secret Santa</a>{% endif %}
+    </div>
+    <div class="admin-page-header">
+        <div>
+            <h1>Secret <span>Santa.</span></h1>
+            <p class="admin-page-intro">Inscris-toi ici pour participer : avoir un compte sur le site ne t’inscrit pas automatiquement.</p>
+        </div>
+    </div>
+
+    {% for message in app.flashes('success') %}<p class="form-note">{{ message }}</p>{% endfor %}
+    {% for message in app.flashes('error') %}<p class="form-note form-note-error">{{ message }}</p>{% endfor %}
+
+    <section class="admin-card secret-santa-card">
+        {% if not round or not round.registrationDeadline %}
+            <h2>Les inscriptions ne sont pas encore ouvertes</h2>
+            <p class="field-help">La date d’ouverture sera annoncée ici par l’administration.</p>
+        {% else %}
+            <p class="eyebrow">{{ round.drawnAt ? 'Tirage effectué' : (can_register ? 'Inscriptions ouvertes' : 'Inscriptions fermées') }}</p>
+            <h2>Date limite</h2>
+            <p><time datetime="{{ round.registrationDeadline|date('c') }}">{{ round.registrationDeadline|format_datetime(pattern="EEEE d MMMM y 'à' HH:mm", locale='fr', timezone='Europe/Paris')|capitalize }}</time> (heure de Paris)</p>
+            {% if entry and entry.recipient %}
+                <div class="secret-santa-result" aria-live="polite">
+                    <p>Tu offres un cadeau à…</p>
+                    <strong>{{ entry.recipient.firstName }} {{ entry.recipient.lastName }}</strong>
+                    <p>Garde son nom secret jusqu’au moment d’offrir !</p>
+                </div>
+            {% elseif entry and round.drawnAt %}
+                <p class="field-help">La personne qui t’avait été attribuée a supprimé son compte. Contacte l’administration pour organiser une nouvelle attribution.</p>
+            {% elseif entry and participant_count < 2 and not can_register %}
+                <p class="secret-santa-registered">Tu es inscrit·e, mais il faut au moins deux personnes pour effectuer le tirage. Contacte l’administration pour prolonger les inscriptions.</p>
+            {% elseif round.drawnAt %}
+                <p class="field-help">Tu ne t’étais pas inscrit·e avant la date limite. Le tirage est terminé.</p>
+            {% elseif entry %}
+                <p class="secret-santa-registered">Tu es inscrit·e ! Le nom de la personne à qui tu offriras un cadeau sera révélé après la date limite.</p>
+            {% elseif can_register %}
+                <p class="field-help">{{ participant_count }} personne{{ participant_count > 1 ? 's' }} inscrite{{ participant_count > 1 ? 's' }} pour le moment.</p>
+                <form method="post" action="{{ path('secret_santa_register') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('secret-santa-register') }}">
+                    <button class="button button-primary" type="submit">Je m’inscris au Secret Santa <span aria-hidden="true">→</span></button>
+                </form>
+            {% elseif participant_count < 2 %}
+                <p class="field-help">Le délai est dépassé, mais il faut au moins deux personnes inscrites pour effectuer un tirage. Contacte l’administration pour prolonger les inscriptions.</p>
+            {% else %}
+                <p class="field-help">Les inscriptions sont fermées. Le tirage sera affiché ici dès qu’il aura été effectué.</p>
+            {% endif %}
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

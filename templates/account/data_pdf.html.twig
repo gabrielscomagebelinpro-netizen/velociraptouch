@@ -50,8 +50,26 @@
         <div class="empty">Aucune inscription en cours. Les inscriptions sont supprimées automatiquement une fois l’événement passé.</div>
     {% endif %}
 
+    <h2>Secret Santa</h2>
+    {% if secretSantaEntries is not empty %}
+        <table>
+            <thead><tr><th>Date limite</th><th>Inscription le</th><th>Attribution</th></tr></thead>
+            <tbody>
+            {% for entry in secretSantaEntries %}
+                <tr>
+                    <td>{{ entry.round.registrationDeadline ? entry.round.registrationDeadline|format_datetime(pattern="d MMMM y 'à' HH:mm", locale='fr', timezone='Europe/Paris') : '—' }}</td>
+                    <td>{{ entry.createdAt|format_datetime(pattern="d MMMM y 'à' HH:mm", locale='fr') }}</td>
+                    <td>{{ entry.recipient ? entry.recipient.firstName ~ ' ' ~ entry.recipient.lastName : 'Tirage non effectué ou attribution indisponible' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">Aucune inscription au Secret Santa.</div>
+    {% endif %}
+
     <div class="note">
-        Durées de conservation : compte supprimé automatiquement après 3 ans sans connexion ; inscriptions supprimées après l’événement.<br>
+        Durées de conservation : compte supprimé automatiquement après 3 ans sans connexion ; inscriptions aux événements supprimées après l’événement ; données du Secret Santa conservées jusqu’à la suppression du compte.<br>
         Les messages envoyés via le formulaire de contact, les photos et l’autorisation de droit à l’image ne sont pas rattachés à votre compte : pour en obtenir une copie ou leur suppression, écrivez à {{ legal.email }}.<br>
         Vous pouvez corriger ces informations ou supprimer votre compte depuis la page « Mon compte ». Politique de confidentialité : {{ url('legal_privacy') }}
     </div>

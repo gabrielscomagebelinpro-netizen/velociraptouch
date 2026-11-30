@@ -39,6 +39,7 @@ security:
         - { path: ^/events/.*/attendance, roles: ROLE_USER }
         - { path: ^/evenements/.*/photos, roles: ROLE_USER }
         - { path: ^/mon-compte, roles: ROLE_USER }
+        - { path: ^/secret-santa, roles: ROLE_USER }
         - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 

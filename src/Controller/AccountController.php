@@ -7,6 +7,7 @@ use App\Entity\Preorder;
 use App\Repository\PreorderRepository;
 use App\Form\AccountType;
 use App\Repository\AttendanceRepository;
+use App\Repository\SecretSantaEntryRepository;
 use App\Security\PasswordPolicy;
 use App\Service\AdminActionLog;
 use Symfony\Component\Form\FormError;
@@ -35,7 +36,7 @@ final class AccountController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Le prénom, le nom et l'email servent à se connecter : toute modification exige le mot de passe actuel.
+            // Toute modification des informations du compte exige le mot de passe actuel.
             if ($hasher->isPasswordValid($user, (string) $form->get('currentPassword')->getData())) {
                 $entityManager->flush();
                 $this->addFlash('success', 'Tes informations ont été mises à jour.');
@@ -119,7 +120,7 @@ final class AccountController extends AbstractController
     }
 
     #[Route('/export', name: 'account_export', methods: ['GET'])]
-    public function export(AttendanceRepository $attendances): Response
+    public function export(AttendanceRepository $attendances, SecretSantaEntryRepository $secretSantaEntries): Response
     {
         $user = $this->currentUser();
         $pdfOptions = new Options();
@@ -128,6 +129,7 @@ final class AccountController extends AbstractController
         $pdf->loadHtml($this->renderView('account/data_pdf.html.twig', [
             'user' => $user,
             'attendances' => $attendances->findBy(['user' => $user]),
+            'secretSantaEntries' => $secretSantaEntries->findForUser($user),
             'exportedAt' => new \DateTimeImmutable(),
         ]), 'UTF-8');
         $pdf->setPaper('A4');

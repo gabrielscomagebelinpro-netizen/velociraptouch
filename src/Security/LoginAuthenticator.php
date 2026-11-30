@@ -3,6 +3,7 @@
 namespace App\Security;
 
 use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,6 +19,7 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 final class LoginAuthenticator extends AbstractLoginFormAuthenticator
 {
     public function __construct(
+        private readonly UserRepository $users,
         private readonly EntityManagerInterface $entityManager,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {
@@ -25,29 +27,20 @@ final class LoginAuthenticator extends AbstractLoginFormAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        $firstName = trim((string) $request->request->get('_first_name'));
-        $lastName = trim((string) $request->request->get('_last_name'));
-        $identifier = json_encode([$firstName, $lastName], JSON_THROW_ON_ERROR);
+        $email = mb_strtolower(trim((string) $request->request->get('_email')));
 
         return new Passport(
-            new UserBadge($identifier, function (string $identifier): User {
-                [$firstName, $lastName] = json_decode($identifier, true, 2, JSON_THROW_ON_ERROR);
-
-                $users = $this->entityManager->createQueryBuilder()
-                    ->select('user')
-                    ->from(User::class, 'user')
-                    ->where('LOWER(user.firstName) = LOWER(:firstName)')
-                    ->andWhere('LOWER(user.lastName) = LOWER(:lastName)')
-                    ->setParameter('firstName', $firstName)
-                    ->setParameter('lastName', $lastName)
+            new UserBadge($email, function (string $identifier): User {
+                $user = $this->users->createQueryBuilder('user')
+                    ->where('LOWER(user.email) = :email')
+                    ->setParameter('email', $identifier)
                     ->getQuery()
-                    ->getResult();
-
-                if (count($users) !== 1) {
+                    ->getOneOrNullResult();
+                if (!$user instanceof User) {
                     throw new \Symfony\Component\Security\Core\Exception\UserNotFoundException();
                 }
 
-                return $users[0];
+                return $user;
             }),
             new PasswordCredentials((string) $request->request->get('_password')),
             [

@@ -4123,6 +4123,115 @@ footer a,
     white-space: nowrap
 }
 
+.secret-santa-page .admin-page-header {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(30px, 5vw, 58px);
+    margin-bottom: 32px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(245, 207, 123, .16), transparent 23%),
+        linear-gradient(125deg, #123f35, #1d5a48 68%, #245f4c);
+    border: 1px solid rgba(18, 63, 53, .2);
+    box-shadow: 0 18px 45px rgba(18, 63, 53, .13)
+}
+
+.secret-santa-page .admin-page-header::after {
+    content: "✦  ❄  ✦";
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: #f5cf7b;
+    font-size: clamp(22px, 4vw, 38px);
+    letter-spacing: .3em;
+    opacity: .8;
+    pointer-events: none
+}
+
+.secret-santa-page .admin-page-header h1 {
+    color: #fffaf0;
+    margin-bottom: 0
+}
+
+.secret-santa-page .admin-page-header h1 span {
+    color: #f1c96e
+}
+
+.secret-santa-page .admin-page-intro {
+    color: #e0eee4;
+    max-width: 620px
+}
+
+.secret-santa-page .admin-card {
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(90deg, #b83b43 0 50%, #28664d 50% 100%) 1
+}
+
+.secret-santa-page .admin-card .eyebrow {
+    color: #28664d
+}
+
+.secret-santa-card {
+    max-width: 760px
+}
+
+.secret-santa-card > p {
+    line-height: 1.6
+}
+
+.secret-santa-registered {
+    border-left: 4px solid #28664d;
+    padding: 14px 18px;
+    background: #edf5ee;
+    line-height: 1.6
+}
+
+.secret-santa-result {
+    margin-top: 30px;
+    padding: clamp(24px, 5vw, 48px);
+    background:
+        radial-gradient(circle at 12% 18%, rgba(245, 207, 123, .18), transparent 28%),
+        linear-gradient(135deg, #173f35, #205d47);
+    color: var(--paper);
+    text-align: center
+}
+
+.secret-santa-result p {
+    margin: 0 0 12px;
+    color: #e0eee4
+}
+
+.secret-santa-result strong {
+    display: block;
+    color: #f1c96e;
+    font-family: "Racing Sans One", sans-serif;
+    font-size: clamp(36px, 8vw, 64px);
+    line-height: 1.1;
+    margin: 16px 0 24px
+}
+
+.secret-santa-page .button-primary {
+    background: #a93640;
+    border-color: #a93640;
+    color: #fffaf0
+}
+
+.secret-santa-page .button-primary:hover {
+    background: #872a33;
+    border-color: #872a33
+}
+
+@media (max-width: 600px) {
+    .secret-santa-page .admin-page-header {
+        padding: 32px 22px
+    }
+
+    .secret-santa-page .admin-page-header::after {
+        top: 12px;
+        right: 12px;
+        font-size: 19px
+    }
+}
+
 /* Bandeau des informations légales, sous le pied de page. */
 .footer-legal {
     background: var(--ink);

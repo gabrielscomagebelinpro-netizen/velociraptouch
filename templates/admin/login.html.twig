@@ -13,20 +13,18 @@
     {% for message in app.flashes('success') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
     {% for message in app.flashes('shop_error') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
     {% if error %}
-        {# Messages en français ; le message ne dit jamais si c'est le nom ou le mot de passe qui est faux. #}
+        {# Messages en français ; le message ne dit jamais si l'email ou le mot de passe est faux. #}
         {% if error.messageKey starts with 'Too many failed login attempts' %}
             <p class="form-note form-note-error" role="alert">Trop de tentatives de connexion. Réessaie dans {{ error.messageData['%minutes%'] ?? 15 }} minutes.</p>
         {% elseif error.messageKey == 'Invalid CSRF token.' %}
             <p class="form-note form-note-error" role="alert">Le formulaire a expiré. Recharge la page puis réessaie.</p>
         {% else %}
-            <p class="form-note form-note-error" role="alert">Prénom, nom ou mot de passe incorrect.</p>
+            <p class="form-note form-note-error" role="alert">Email ou mot de passe incorrect.</p>
         {% endif %}
     {% endif %}
     <form method="post" action="{{ path('admin_login') }}" class="contact-form mt-5" style="max-width: 480px">
-        <label for="first_name">Prénom</label>
-        <input class="form-control" type="text" id="first_name" name="_first_name" autocomplete="given-name" required>
-        <label for="last_name">Nom</label>
-        <input class="form-control" type="text" id="last_name" name="_last_name" autocomplete="family-name" required>
+        <label for="email">Adresse email</label>
+        <input class="form-control" type="email" id="email" name="_email" autocomplete="email" required>
         <label for="password">Mot de passe</label>
         <input class="form-control" type="password" id="password" name="_password" autocomplete="current-password" required>
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">

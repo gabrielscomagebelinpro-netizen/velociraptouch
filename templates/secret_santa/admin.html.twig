@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration — Secret Santa{% endblock %}
+
+{% block body %}
+<main id="contenu" tabindex="-1" class="admin-page-main secret-santa-page">
+    <div class="page-topbar">
+        <p class="eyebrow">Espace administration</p>
+        <a class="button button-outline page-back" href="{{ path('secret_santa') }}">← Voir l’onglet</a>
+    </div>
+    <div class="admin-page-header">
+        <div>
+            <h1>Gérer le <span>Secret Santa.</span></h1>
+            <p class="admin-page-intro">Définis la date limite. Le tirage se fera automatiquement à la première visite après cette échéance.</p>
+        </div>
+    </div>
+    {% include 'admin/_tabs.html.twig' with {active: 'admin_secret_santa'} %}
+    {% for message in app.flashes('success') %}<p class="form-note">{{ message }}</p>{% endfor %}
+    {% for message in app.flashes('error') %}<p class="form-note form-note-error">{{ message }}</p>{% endfor %}
+
+    <section class="admin-card secret-santa-card">
+        <h2>Date limite d’inscription</h2>
+        <p class="field-help">La date est exprimée en heure de Paris. Les inscriptions restent ouvertes jusqu’à cette heure.</p>
+        {{ form_start(form, {attr: {class: 'contact-form'}}) }}
+            {{ form_row(form.registrationDeadline, {attr: {class: 'form-control'}}) }}
+            {% if round.registrationDeadline %}
+                <p class="field-help">{{ participant_count }} personne{{ participant_count > 1 ? 's' }} inscrite{{ participant_count > 1 ? 's' }}.</p>
+            {% endif %}
+            <button class="button button-primary" type="submit" {% if round.drawnAt %}disabled{% endif %}>Enregistrer la date limite</button>
+        {{ form_end(form) }}
+        {% if round.drawnAt %}
+            <p class="secret-santa-registered">Le tirage a été effectué le {{ round.drawnAt|format_datetime(pattern="d MMMM y 'à' HH:mm", locale='fr', timezone='Europe/Paris') }}. La date limite ne peut plus être modifiée.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
