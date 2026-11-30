@@ -591,7 +591,6 @@ if (monthCalendar) {
         calendarEvents = [];
     }
 
-    if (calendarEvents.length) {
         const pad = (value) => String(value).padStart(2, "0");
         const isoDay = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
         const monthIndex = (date) => date.getFullYear() * 12 + date.getMonth();
@@ -606,11 +605,11 @@ if (monthCalendar) {
 
         const today = new Date();
         const todayIso = isoDay(today);
-        const firstEventDate = new Date(`${calendarEvents[0].date}T00:00:00`);
-        const lastEventDate = new Date(`${calendarEvents[calendarEvents.length - 1].date}T00:00:00`);
+        const firstEventDate = calendarEvents.length ? new Date(`${calendarEvents[0].date}T00:00:00`) : today;
+        const lastEventDate = calendarEvents.length ? new Date(`${calendarEvents[calendarEvents.length - 1].date}T00:00:00`) : today;
         // On peut remonter jusqu'au mois du plus ancien événement fourni (événements passés grisés).
         const firstMonth = Math.min(monthIndex(today), monthIndex(firstEventDate));
-        const lastMonth = Math.max(monthIndex(today), monthIndex(lastEventDate));
+        const lastMonth = Math.max(monthIndex(new Date(2027, 11, 1)), monthIndex(lastEventDate));
         let shownMonth = monthIndex(today);
 
         const title = monthCalendar.querySelector(".month-calendar-title");
@@ -683,7 +682,6 @@ if (monthCalendar) {
                 render();
             });
         });
-
         // Un clic sur une bulle fait défiler jusqu'à l'événement et le met brièvement en évidence.
         grid.addEventListener("click", (clickEvent) => {
             const bubble = clickEvent.target.closest(".month-calendar-event");
@@ -698,7 +696,6 @@ if (monthCalendar) {
 
         render();
         monthCalendar.hidden = false;
-    }
 }
 
 // Œil des champs mot de passe : un bouton à droite du champ affiche ou masque ce qui est saisi.

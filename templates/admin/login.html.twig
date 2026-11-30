@@ -3,34 +3,45 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-<main id="contenu" tabindex="-1" class="admin-page-main">
+<main id="contenu" tabindex="-1" class="admin-page-main auth-page auth-login">
     <div class="page-topbar">
         <p class="eyebrow">Espace membre</p>
         <a class="button button-outline page-back" href="{{ path('site_home') }}">← Accueil</a>
     </div>
-    <h1>Connexion <span>à votre compte.</span></h1>
-    {# Messages laissés par les pages qui renvoient ici (compte créé, boutique réservée aux membres…). #}
-    {% for message in app.flashes('success') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
-    {% for message in app.flashes('shop_error') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
-    {% if error %}
-        {# Messages en français ; le message ne dit jamais si l'email ou le mot de passe est faux. #}
-        {% if error.messageKey starts with 'Too many failed login attempts' %}
-            <p class="form-note form-note-error" role="alert">Trop de tentatives de connexion. Réessaie dans {{ error.messageData['%minutes%'] ?? 15 }} minutes.</p>
-        {% elseif error.messageKey == 'Invalid CSRF token.' %}
-            <p class="form-note form-note-error" role="alert">Le formulaire a expiré. Recharge la page puis réessaie.</p>
-        {% else %}
-            <p class="form-note form-note-error" role="alert">Email ou mot de passe incorrect.</p>
-        {% endif %}
-    {% endif %}
-    <form method="post" action="{{ path('admin_login') }}" class="contact-form mt-5" style="max-width: 480px">
-        <label for="email">Adresse email</label>
-        <input class="form-control" type="email" id="email" name="_email" autocomplete="email" required>
-        <label for="password">Mot de passe</label>
-        <input class="form-control" type="password" id="password" name="_password" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-        <button class="button button-primary btn mt-4" type="submit">Se connecter <span>↗</span></button>
-    </form>
-    <p class="field-help mt-4"><a href="{{ path('password_forgot') }}">Mot de passe oublié ?</a></p>
-    <p class="field-help mt-4">Pas encore de compte ? <a href="{{ path('app_register') }}">Créer un compte</a></p>
+    <div class="auth-layout">
+        <aside class="auth-aside">
+            <p class="auth-kicker">Ravi·e de te revoir</p>
+            <h1>Connexion <span>à ton compte.</span></h1>
+            <p>Retrouve le collectif, les événements et les bons moments des Vélociraptouch.</p>
+            <span class="auth-aside-mark" aria-hidden="true"></span>
+        </aside>
+        <section class="auth-form-card" aria-labelledby="login-heading">
+            <p class="eyebrow">Content de te retrouver</p>
+            <h2 id="login-heading">Connecte-toi</h2>
+            {# Messages laissés par les pages qui renvoient ici (compte créé, boutique réservée aux membres…). #}
+            {% for message in app.flashes('success') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
+            {% for message in app.flashes('shop_error') %}<p class="form-note" role="status">{{ message }}</p>{% endfor %}
+            {% if error %}
+                {# Messages en français ; le message ne dit jamais si l'email ou le mot de passe est faux. #}
+                {% if error.messageKey starts with 'Too many failed login attempts' %}
+                    <p class="form-note form-note-error" role="alert">Trop de tentatives de connexion. Réessaie dans {{ error.messageData['%minutes%'] ?? 15 }} minutes.</p>
+                {% elseif error.messageKey == 'Invalid CSRF token.' %}
+                    <p class="form-note form-note-error" role="alert">Le formulaire a expiré. Recharge la page puis réessaie.</p>
+                {% else %}
+                    <p class="form-note form-note-error" role="alert">Email ou mot de passe incorrect.</p>
+                {% endif %}
+            {% endif %}
+            <form method="post" action="{{ path('admin_login') }}" class="contact-form auth-form">
+                <label for="email">Adresse email</label>
+                <input class="form-control" type="email" id="email" name="_email" autocomplete="email" required>
+                <label for="password">Mot de passe</label>
+                <input class="form-control" type="password" id="password" name="_password" autocomplete="current-password" required>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button class="button button-primary btn" type="submit">Se connecter <span>↗</span></button>
+            </form>
+            <a class="auth-help-link" href="{{ path('password_forgot') }}">Mot de passe oublié ?</a>
+            <p class="auth-switch">Pas encore de compte ? <a href="{{ path('app_register') }}">Créer un compte</a></p>
+        </section>
+    </div>
 </main>
 {% endblock %}

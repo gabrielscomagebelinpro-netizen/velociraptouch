@@ -74,7 +74,7 @@
           <div><p class="eyebrow">03 — le calendrier</p><h2>À vos agendas<span>.</span></h2></div>
         </div>
         {% for message in app.flashes('attendance') %}<p class="form-note">{{ message }}</p>{% endfor %}
-        {# Planning du mois : construit par site.js à partir de ces données (pas de script en ligne, la CSP l'interdit). #}
+        {# Calendrier mensuel, navigation jusqu'en 2027 incluse, même si aucun événement n'est prévu (pas de script en ligne, la CSP l'interdit). #}
         <div class="month-calendar" id="month-calendar" hidden>
           <div class="month-calendar-head">
             <button class="month-calendar-nav" type="button" data-calendar-step="-1" aria-label="Mois précédent">‹</button>
