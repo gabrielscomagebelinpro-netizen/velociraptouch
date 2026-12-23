@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Event;
 use App\Entity\EventPhoto;
 use App\Service\AdminActionLog;
+use App\Service\PhotoOptimizer;
 use App\Entity\User;
 use App\Form\EventType;
 use App\Repository\EventPhotoRepository;
@@ -29,6 +30,7 @@ final class AdminController extends AbstractController
     public function __construct(
         private readonly string $eventPhotoDirectory,
         private readonly AdminActionLog $actionLog,
+        private readonly PhotoOptimizer $photoOptimizer,
     ) {
     }
 
@@ -132,9 +134,8 @@ final class AdminController extends AbstractController
             }
 
             $filename = bin2hex(random_bytes(16)).'.'.$allowedTypes[$mimeType];
-            // La taille doit être lue avant le déplacement : le fichier temporaire n'existe plus ensuite.
-            $size = (int) $file->getSize();
             $file->move($this->eventPhotoDirectory, $filename);
+            $size = $this->photoOptimizer->optimize($this->eventPhotoDirectory.'/'.$filename, $mimeType);
             $entityManager->persist(new EventPhoto(
                 $event,
                 $filename,

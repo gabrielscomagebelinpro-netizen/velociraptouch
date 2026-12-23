@@ -56,5 +56,6 @@ class EventPhoto
     public function getOriginalName(): string { return $this->originalName; }
     public function getMimeType(): string { return $this->mimeType; }
     public function getFileSize(): int { return $this->fileSize; }
+    public function setFileSize(int $fileSize): void { $this->fileSize = $fileSize; }
     public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
 }

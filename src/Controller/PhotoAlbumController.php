@@ -7,6 +7,7 @@ use App\Entity\PhotoAlbum;
 use App\Form\PhotoAlbumType;
 use App\Repository\EventPhotoRepository;
 use App\Repository\PhotoAlbumRepository;
+use App\Service\PhotoOptimizer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -19,8 +20,10 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PhotoAlbumController extends AbstractController
 {
-    public function __construct(private readonly string $photoDirectory)
-    {
+    public function __construct(
+        private readonly string $photoDirectory,
+        private readonly PhotoOptimizer $photoOptimizer,
+    ) {
     }
 
     #[Route('/photos', name: 'photo_albums', methods: ['GET'])]
@@ -191,7 +194,8 @@ final class PhotoAlbumController extends AbstractController
             $originalName = mb_substr($file->getClientOriginalName(), 0, 255);
             $filename = bin2hex(random_bytes(16)).'.'.$allowed[$mime];
             $file->move($this->photoDirectory, $filename);
-            $entityManager->persist(new EventPhoto($album, $filename, $originalName, $mime, (int) $size));
+            $size = $this->photoOptimizer->optimize($this->photoDirectory.'/'.$filename, $mime);
+            $entityManager->persist(new EventPhoto($album, $filename, $originalName, $mime, $size));
             ++$uploaded;
         }
         $entityManager->flush();

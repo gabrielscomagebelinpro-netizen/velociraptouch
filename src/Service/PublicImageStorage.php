@@ -19,6 +19,7 @@ final class PublicImageStorage
     public function __construct(
         #[Autowire('%kernel.project_dir%/public')]
         private readonly string $publicDir,
+        private readonly PhotoOptimizer $photoOptimizer,
     ) {
     }
 
@@ -52,6 +53,7 @@ final class PublicImageStorage
         }
         $filename = bin2hex(random_bytes(16)).'.'.self::TYPES[$mimeType];
         $file->move($directory, $filename);
+        $this->photoOptimizer->optimize($directory.'/'.$filename, $mimeType);
 
         return ['path' => '/uploads/'.$folder.'/'.$filename, 'width' => (int) $size[0], 'height' => (int) $size[1]];
     }

@@ -401,8 +401,19 @@ php bin/console cache:clear
 À sauvegarder régulièrement (la plupart des hébergeurs le font aussi automatiquement) :
 
 - la base MySQL ;
-- le dossier `var/uploads/events` : il contient les photos originales des événements, qui ne sont pas dans Git ;
+- le dossier `var/uploads/events` : il contient les photos des événements et des albums (allégées à l’envoi, sans changement de définition), qui ne sont pas dans Git ;
 - le fichier `.env.local`.
+
+### Alléger les photos déjà en ligne
+
+Les nouvelles photos sont allégées à l'envoi. Pour celles envoyées avant cette fonctionnalité, lancer une fois :
+
+```bash
+php bin/console app:photos:optimize --dry-run
+php bin/console app:photos:optimize
+```
+
+La première commande affiche la place gagnée sans rien modifier. La seconde remplace définitivement les originaux : **sauvegarder d'abord `var/uploads/events` et `public/uploads`**. La définition des photos ne change pas, et la commande peut être relancée sans risque.
 
 ### 12.8. Vérifications après la mise en ligne
 
