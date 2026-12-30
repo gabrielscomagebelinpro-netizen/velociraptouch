@@ -7,7 +7,9 @@ use App\Entity\SecretSantaRound;
 use App\Entity\User;
 use App\Form\SecretSantaRoundType;
 use App\Repository\SecretSantaEntryRepository;
+use App\Service\AdminActionLog;
 use App\Service\SecretSantaDraw;
+use App\Service\SecretSantaFeature;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,12 +20,18 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class SecretSantaController extends AbstractController
 {
+    public function __construct(private readonly SecretSantaFeature $feature)
+    {
+    }
+
     #[Route('/secret-santa', name: 'secret_santa', methods: ['GET'])]
     public function index(
         SecretSantaEntryRepository $entries,
         EntityManagerInterface $entityManager,
         SecretSantaDraw $draw,
     ): Response {
+        $this->denyIfDisabled();
+
         $round = $entityManager->find(SecretSantaRound::class, SecretSantaRound::ID);
         if ($round instanceof SecretSantaRound) {
             $draw->drawIfDue($round, new \DateTimeImmutable('now', new \DateTimeZone('UTC')));
@@ -53,6 +61,8 @@ final class SecretSantaController extends AbstractController
         EntityManagerInterface $entityManager,
         SecretSantaEntryRepository $entries,
     ): RedirectResponse {
+        $this->denyIfDisabled();
+
         if (!$this->isCsrfTokenValid('secret-santa-register', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
         }
@@ -103,7 +113,10 @@ final class SecretSantaController extends AbstractController
         }
 
         $form = $this->createForm(SecretSantaRoundType::class, $round);
-        $form->handleRequest($request);
+        // Désactivé, il n'y a pas d'édition à régler : la prochaine activation repartira de zéro.
+        if ($this->feature->isEnabled()) {
+            $form->handleRequest($request);
+        }
         if ($form->isSubmitted() && $form->isValid()) {
             $requestedDeadline = $round->getRegistrationDeadline();
             $result = $entityManager->wrapInTransaction(function (EntityManagerInterface $entityManager) use ($round, $requestedDeadline): string {
@@ -143,5 +156,35 @@ final class SecretSantaController extends AbstractController
             'round' => $round,
             'participant_count' => $entityManager->contains($round) ? $entries->countForRound($round) : 0,
         ]);
+    }
+
+    #[Route('/admin/secret-santa/activation', name: 'admin_secret_santa_toggle', methods: ['POST'])]
+    public function toggle(Request $request, AdminActionLog $actionLog): RedirectResponse
+    {
+        if (!$this->isCsrfTokenValid('toggle-secret-santa', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        if ($request->request->get('enabled') === '1') {
+            $deletedEntries = $this->feature->startNewEdition();
+            if ($deletedEntries !== null) {
+                $actionLog->record('Secret Santa activé (nouvelle édition)', ['anciennes_inscriptions_effacees' => $deletedEntries]);
+                $this->addFlash('success', 'Le Secret Santa est activé et remis à zéro. Choisis la date limite pour ouvrir les inscriptions.');
+            }
+        } else {
+            $this->feature->disable();
+            $actionLog->record('Secret Santa désactivé');
+            $this->addFlash('success', 'Le Secret Santa est désactivé : il n’apparaît plus sur le site.');
+        }
+
+        return $this->redirectToRoute('admin_secret_santa');
+    }
+
+    /** Onglet désactivé : ses pages publiques ne sont plus accessibles. */
+    private function denyIfDisabled(): void
+    {
+        if (!$this->feature->isEnabled()) {
+            throw $this->createNotFoundException('Le Secret Santa est désactivé.');
+        }
     }
 }

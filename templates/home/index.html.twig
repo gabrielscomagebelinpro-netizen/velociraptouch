@@ -9,7 +9,7 @@
   <a href="#accueil">Accueil</a>
   <a href="#agenda">Agenda</a>
   <a href="{{ path('photo_albums') }}">Photos</a>
-  <a href="{{ path('secret_santa') }}">Secret Santa</a>
+  {% if secret_santa_enabled() %}<a href="{{ path('secret_santa') }}">Secret Santa</a>{% endif %}
   {% if shop_enabled %}<a href="{{ path('site_shop') }}">Boutique <span>↗</span></a>{% endif %}
   <a href="#sponsors">Sponsors</a>
   <a href="#rejoindre">Nous rejoindre</a>

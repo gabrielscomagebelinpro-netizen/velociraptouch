@@ -4174,6 +4174,10 @@ footer a,
     max-width: 760px
 }
 
+.secret-santa-card + .secret-santa-card {
+    margin-top: 28px
+}
+
 .secret-santa-card > p {
     line-height: 1.6
 }

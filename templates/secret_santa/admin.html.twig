@@ -6,18 +6,20 @@
 <main id="contenu" tabindex="-1" class="admin-page-main secret-santa-page">
     <div class="page-topbar">
         <p class="eyebrow">Espace administration</p>
-        <a class="button button-outline page-back" href="{{ path('secret_santa') }}">← Voir l’onglet</a>
+        {% if secret_santa_enabled() %}<a class="button button-outline page-back" href="{{ path('secret_santa') }}">← Voir l’onglet</a>{% endif %}
     </div>
     <div class="admin-page-header">
         <div>
             <h1>Gérer le <span>Secret Santa.</span></h1>
-            <p class="admin-page-intro">Définis la date limite. Le tirage se fera automatiquement à la première visite après cette échéance.</p>
+            <p class="admin-page-intro">{% if secret_santa_enabled() %}Définis la date limite. Le tirage se fera automatiquement à la première visite après cette échéance.{% else %}Active une nouvelle édition chaque année en décembre, puis désactive-la après les fêtes.{% endif %}</p>
         </div>
     </div>
     {% include 'admin/_tabs.html.twig' with {active: 'admin_secret_santa'} %}
     {% for message in app.flashes('success') %}<p class="form-note">{{ message }}</p>{% endfor %}
     {% for message in app.flashes('error') %}<p class="form-note form-note-error">{{ message }}</p>{% endfor %}
 
+    {% set enabled = secret_santa_enabled() %}
+    {% if enabled %}
     <section class="admin-card secret-santa-card">
         <h2>Date limite d’inscription</h2>
         <p class="field-help">La date est exprimée en heure de Paris. Les inscriptions restent ouvertes jusqu’à cette heure.</p>
@@ -31,6 +33,17 @@
         {% if round.drawnAt %}
             <p class="secret-santa-registered">Le tirage a été effectué le {{ round.drawnAt|format_datetime(pattern="d MMMM y 'à' HH:mm", locale='fr', timezone='Europe/Paris') }}. La date limite ne peut plus être modifiée.</p>
         {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="admin-card secret-santa-card">
+        <h2>Visibilité de l’onglet</h2>
+        <p>{% if enabled %}L’onglet est <strong>activé</strong> : il est visible sur le site. Désactive-le une fois les fêtes passées.{% else %}L’onglet est <strong>désactivé</strong> : il n’apparaît plus sur le site et sa page est inaccessible. L’activer lance une nouvelle édition, remise à zéro : l’ancienne date limite, les inscriptions et le tirage sont effacés.{% endif %}</p>
+        <form method="post" action="{{ path('admin_secret_santa_toggle') }}"{% if not enabled %} data-confirm="Activer une nouvelle édition du Secret Santa ? La date limite, les inscriptions et le tirage précédents seront effacés."{% endif %}>
+            <input type="hidden" name="_token" value="{{ csrf_token('toggle-secret-santa') }}">
+            <input type="hidden" name="enabled" value="{{ enabled ? '0' : '1' }}">
+            <button class="button {{ enabled ? 'button-danger' : 'button-primary' }}" type="submit">{{ enabled ? 'Désactiver l’onglet' : 'Activer une nouvelle édition' }}</button>
+        </form>
     </section>
 </main>
 {% endblock %}
