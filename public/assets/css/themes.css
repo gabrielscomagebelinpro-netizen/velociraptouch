@@ -1,0 +1,594 @@
+/*
+ * Thèmes de l'année, choisis dans l'administration (onglet « Thèmes »).
+ * <html data-theme="…"> change les couleurs et le décor de tout le site ; sans attribut, le site garde son style habituel.
+ * L'attribut fonctionne aussi sur un simple bloc : les aperçus de la page d'administration s'en servent.
+ *
+ * Pour ajouter un thème : un bloc ci-dessous, un motif dans /assets/images/themes (motif.svg et motif-fond.svg)
+ * et une ligne dans App\Service\SiteTheme. SiteThemeTest vérifie que rien ne manque et que les textes restent lisibles.
+ *
+ * --ink : couleur foncée · --turquoise : couleur des boutons et des liens · --line : couleur vive (filets, texte sur fond foncé)
+ * --paper : fond clair · --glow : couleur d'accompagnement du décor
+ */
+
+/* Nuances déduites des cinq couleurs de chaque thème. */
+[data-theme] {
+    --orange: var(--turquoise);
+    --lime: var(--turquoise);
+    --teal: var(--turquoise);
+    --navy: var(--ink);
+    --muted: color-mix(in srgb, var(--ink) 62%, var(--turquoise));
+    --deep-teal: color-mix(in srgb, var(--turquoise) 60%, var(--ink));
+    --edge: color-mix(in srgb, var(--line) 50%, var(--ink));
+    --soft: color-mix(in srgb, var(--line) 60%, var(--paper));
+    --vivid: color-mix(in srgb, var(--line) 75%, var(--paper));
+    --tint-mid: color-mix(in srgb, var(--line) 40%, var(--paper));
+    --tint: color-mix(in srgb, var(--line) 28%, var(--paper));
+    --kicker: var(--tint);
+    --hairline: color-mix(in srgb, var(--ink) 24%, var(--paper));
+    --ink-soft: color-mix(in srgb, var(--ink) 78%, var(--turquoise));
+    --frieze: repeating-linear-gradient(90deg, var(--turquoise) 0 30px, var(--glow) 30px 60px)
+}
+
+/* Style habituel, pour son aperçu dans l'administration. */
+[data-theme="habituel"] {
+    --ink: #163545;
+    --ink-rgb: 22, 53, 69;
+    --turquoise: #007c81;
+    --line: #01afb5;
+    --line-rgb: 1, 175, 181;
+    --paper: #fffbfb;
+    --paper-rgb: 255, 251, 251;
+    --glow: #f0ad64;
+    --muted: #266d82
+}
+
+/* Nouvel An */
+[data-theme="nouvel-an"] {
+    --ink: #14213d;
+    --ink-rgb: 20, 33, 61;
+    --turquoise: #8a6100;
+    --line: #e0b33c;
+    --line-rgb: 224, 179, 60;
+    --paper: #fffdf6;
+    --paper-rgb: 255, 253, 246;
+    --glow: #3d5a98;
+    --motif: url("/assets/images/themes/feu-artifice.svg");
+    --wallpaper: url("/assets/images/themes/feu-artifice-fond.svg")
+}
+
+/* Hiver */
+[data-theme="hiver"] {
+    --ink: #12304f;
+    --ink-rgb: 18, 48, 79;
+    --turquoise: #1f6fa8;
+    --line: #5fb7e5;
+    --line-rgb: 95, 183, 229;
+    --paper: #f8fcff;
+    --paper-rgb: 248, 252, 255;
+    --glow: #8fb6d9;
+    --motif: url("/assets/images/themes/flocon.svg");
+    --wallpaper: url("/assets/images/themes/flocon-fond.svg")
+}
+
+/* Saint-Valentin */
+[data-theme="saint-valentin"] {
+    --ink: #4a1026;
+    --ink-rgb: 74, 16, 38;
+    --turquoise: #c2185b;
+    --line: #ff7fa8;
+    --line-rgb: 255, 127, 168;
+    --paper: #fff8fa;
+    --paper-rgb: 255, 248, 250;
+    --glow: #e5484d;
+    --motif: url("/assets/images/themes/coeur.svg");
+    --wallpaper: url("/assets/images/themes/coeur-fond.svg")
+}
+
+/* Carnaval */
+[data-theme="carnaval"] {
+    --ink: #3a1a5c;
+    --ink-rgb: 58, 26, 92;
+    --turquoise: #8426a8;
+    --line: #e0a526;
+    --line-rgb: 224, 165, 38;
+    --paper: #fffcf5;
+    --paper-rgb: 255, 252, 245;
+    --glow: #1f8a4c;
+    --motif: url("/assets/images/themes/loup.svg");
+    --wallpaper: url("/assets/images/themes/loup-fond.svg")
+}
+
+/* Tournoi des Six Nations, aux couleurs du XV de France */
+[data-theme="six-nations"] {
+    --ink: #0b1d4d;
+    --ink-rgb: 11, 29, 77;
+    --turquoise: #1a47b8;
+    --line: #86aaf5;
+    --line-rgb: 134, 170, 245;
+    --paper: #fbfcff;
+    --paper-rgb: 251, 252, 255;
+    --glow: #d2122e;
+    --motif: url("/assets/images/themes/ballon-rugby.svg");
+    --wallpaper: url("/assets/images/themes/ballon-rugby-fond.svg")
+}
+
+/* Droits des femmes */
+[data-theme="droits-des-femmes"] {
+    --ink: #33164f;
+    --ink-rgb: 51, 22, 79;
+    --turquoise: #7b3fa0;
+    --line: #c79be3;
+    --line-rgb: 199, 155, 227;
+    --paper: #fdfaff;
+    --paper-rgb: 253, 250, 255;
+    --glow: #2e7d4f;
+    --motif: url("/assets/images/themes/venus.svg");
+    --wallpaper: url("/assets/images/themes/venus-fond.svg")
+}
+
+/* Anniversaire du club */
+[data-theme="anniversaire"] {
+    --ink: #163545;
+    --ink-rgb: 22, 53, 69;
+    --turquoise: #007c81;
+    --line: #1fbdc3;
+    --line-rgb: 31, 189, 195;
+    --paper: #fffbfb;
+    --paper-rgb: 255, 251, 251;
+    --glow: #e08838;
+    --motif: url("/assets/images/themes/ballon-fete.svg");
+    --wallpaper: url("/assets/images/themes/ballon-fete-fond.svg")
+}
+
+/* Saint-Patrick */
+[data-theme="saint-patrick"] {
+    --ink: #0d3b24;
+    --ink-rgb: 13, 59, 36;
+    --turquoise: #17783f;
+    --line: #5fc27e;
+    --line-rgb: 95, 194, 126;
+    --paper: #f9fef9;
+    --paper-rgb: 249, 254, 249;
+    --glow: #c98a12;
+    --motif: url("/assets/images/themes/trefle.svg");
+    --wallpaper: url("/assets/images/themes/trefle-fond.svg")
+}
+
+/* Printemps */
+[data-theme="printemps"] {
+    --ink: #23402b;
+    --ink-rgb: 35, 64, 43;
+    --turquoise: #4b7a1e;
+    --line: #a5cf5b;
+    --line-rgb: 165, 207, 91;
+    --paper: #fcfef6;
+    --paper-rgb: 252, 254, 246;
+    --glow: #e06c9f;
+    --motif: url("/assets/images/themes/fleur.svg");
+    --wallpaper: url("/assets/images/themes/fleur-fond.svg")
+}
+
+/* Pâques */
+[data-theme="paques"] {
+    --ink: #34425a;
+    --ink-rgb: 52, 66, 90;
+    --turquoise: #a8447a;
+    --line: #f2a7c3;
+    --line-rgb: 242, 167, 195;
+    --paper: #fffdf5;
+    --paper-rgb: 255, 253, 245;
+    --glow: #e0b100;
+    --motif: url("/assets/images/themes/oeuf.svg");
+    --wallpaper: url("/assets/images/themes/oeuf-fond.svg")
+}
+
+/* Mois des fiertés */
+[data-theme="fiertes"] {
+    --ink: #2b1a4a;
+    --ink-rgb: 43, 26, 74;
+    --turquoise: #7a2fa8;
+    --line: #e58ad0;
+    --line-rgb: 229, 138, 208;
+    --paper: #fffbfe;
+    --paper-rgb: 255, 251, 254;
+    --glow: #2f7bd6;
+    --motif: url("/assets/images/themes/arc-en-ciel.svg");
+    --wallpaper: url("/assets/images/themes/arc-en-ciel-fond.svg")
+}
+
+/* Fête de la musique */
+[data-theme="fete-de-la-musique"] {
+    --ink: #1d1640;
+    --ink-rgb: 29, 22, 64;
+    --turquoise: #4a3fc4;
+    --line: #a79dff;
+    --line-rgb: 167, 157, 255;
+    --paper: #fbfaff;
+    --paper-rgb: 251, 250, 255;
+    --glow: #f0559a;
+    --motif: url("/assets/images/themes/note.svg");
+    --wallpaper: url("/assets/images/themes/note-fond.svg")
+}
+
+/* Été */
+[data-theme="ete"] {
+    --ink: #0b3c5d;
+    --ink-rgb: 11, 60, 93;
+    --turquoise: #b04600;
+    --line: #ffb347;
+    --line-rgb: 255, 179, 71;
+    --paper: #fffcf4;
+    --paper-rgb: 255, 252, 244;
+    --glow: #0f8fb3;
+    --motif: url("/assets/images/themes/soleil.svg");
+    --wallpaper: url("/assets/images/themes/soleil-fond.svg")
+}
+
+/* 14 Juillet */
+[data-theme="14-juillet"] {
+    --ink: #0a1f5c;
+    --ink-rgb: 10, 31, 92;
+    --turquoise: #c1121f;
+    --line: #8fb0ff;
+    --line-rgb: 143, 176, 255;
+    --paper: #fcfcff;
+    --paper-rgb: 252, 252, 255;
+    --glow: #1d4ed8;
+    --motif: url("/assets/images/themes/cocarde.svg");
+    --wallpaper: url("/assets/images/themes/cocarde-fond.svg")
+}
+
+/* Rentrée */
+[data-theme="rentree"] {
+    --ink: #1f2a44;
+    --ink-rgb: 31, 42, 68;
+    --turquoise: #2456b8;
+    --line: #f2b632;
+    --line-rgb: 242, 182, 50;
+    --paper: #fcfcfa;
+    --paper-rgb: 252, 252, 250;
+    --glow: #d64545;
+    --motif: url("/assets/images/themes/crayon.svg");
+    --wallpaper: url("/assets/images/themes/crayon-fond.svg")
+}
+
+/* Automne */
+[data-theme="automne"] {
+    --ink: #4a2412;
+    --ink-rgb: 74, 36, 18;
+    --turquoise: #a8480c;
+    --line: #e8974a;
+    --line-rgb: 232, 151, 74;
+    --paper: #fffaf3;
+    --paper-rgb: 255, 250, 243;
+    --glow: #8a9a1f;
+    --motif: url("/assets/images/themes/feuille.svg");
+    --wallpaper: url("/assets/images/themes/feuille-fond.svg")
+}
+
+/* Octobre rose */
+[data-theme="octobre-rose"] {
+    --ink: #5c1238;
+    --ink-rgb: 92, 18, 56;
+    --turquoise: #c2267a;
+    --line: #f78fbe;
+    --line-rgb: 247, 143, 190;
+    --paper: #fff7fb;
+    --paper-rgb: 255, 247, 251;
+    --glow: #f4a6c8;
+    --motif: url("/assets/images/themes/ruban.svg");
+    --wallpaper: url("/assets/images/themes/ruban-fond.svg")
+}
+
+/* Halloween */
+[data-theme="halloween"] {
+    --ink: #2a1538;
+    --ink-rgb: 42, 21, 56;
+    --turquoise: #b34700;
+    --line: #ff8c2e;
+    --line-rgb: 255, 140, 46;
+    --paper: #fff9f2;
+    --paper-rgb: 255, 249, 242;
+    --glow: #6b2fa0;
+    --motif: url("/assets/images/themes/citrouille.svg");
+    --wallpaper: url("/assets/images/themes/citrouille-fond.svg")
+}
+
+/* Movember */
+[data-theme="movember"] {
+    --ink: #1f2a30;
+    --ink-rgb: 31, 42, 48;
+    --turquoise: #7a4a1e;
+    --line: #d9a066;
+    --line-rgb: 217, 160, 102;
+    --paper: #fdfaf5;
+    --paper-rgb: 253, 250, 245;
+    --glow: #2f6f8f;
+    --motif: url("/assets/images/themes/moustache.svg");
+    --wallpaper: url("/assets/images/themes/moustache-fond.svg")
+}
+
+/* Noël */
+[data-theme="noel"] {
+    --ink: #123f2b;
+    --ink-rgb: 18, 63, 43;
+    --turquoise: #b3202c;
+    --line: #e9bd5c;
+    --line-rgb: 233, 189, 92;
+    --paper: #fffbf3;
+    --paper-rgb: 255, 251, 243;
+    --glow: #1d7a4c;
+    --motif: url("/assets/images/themes/sapin.svg");
+    --wallpaper: url("/assets/images/themes/sapin-fond.svg")
+}
+
+/* Frises multicolores */
+[data-theme="fiertes"] {
+    --frieze: repeating-linear-gradient(90deg, #d62828 0 30px, #e8720c 30px 60px, #d9a400 60px 90px, #1f8a4c 90px 120px, #2456b8 120px 150px, #7a2fa8 150px 180px)
+}
+
+[data-theme="six-nations"],
+[data-theme="14-juillet"] {
+    --frieze: repeating-linear-gradient(90deg, #1d4ed8 0 30px, #b9c0d4 30px 60px, #c1121f 60px 90px)
+}
+
+[data-theme="carnaval"],
+[data-theme="anniversaire"] {
+    --frieze: repeating-linear-gradient(90deg, var(--turquoise) 0 30px, var(--glow) 30px 60px, var(--line) 60px 90px)
+}
+
+/* ===== Décor du site ===== */
+
+/* Papier peint très léger derrière les pages. */
+html[data-theme] body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: -240px 0 0;
+    pointer-events: none;
+    background: var(--turquoise);
+    opacity: .08;
+    -webkit-mask: var(--wallpaper) 0 0 / 240px 240px;
+    mask: var(--wallpaper) 0 0 / 240px 240px
+}
+
+/* Il tombe doucement pour les thèmes où quelque chose tombe : neige, pétales, feuilles, confettis. */
+html[data-theme="hiver"] body::before,
+html[data-theme="noel"] body::before,
+html[data-theme="nouvel-an"] body::before,
+html[data-theme="printemps"] body::before,
+html[data-theme="automne"] body::before,
+html[data-theme="saint-valentin"] body::before {
+    animation: theme-fall 30s linear infinite
+}
+
+@keyframes theme-fall {
+    to { transform: translateY(240px) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme] body::before {
+        animation: none !important
+    }
+}
+
+/* Frise de motifs suspendue sous l'en-tête. Elle reste en haut de page, pour ne pas passer sur les textes au défilement. */
+.theme-frieze {
+    position: relative;
+    z-index: 1;
+    height: 0;
+    pointer-events: none
+}
+
+.theme-frieze::after,
+.theme-preview-header::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    height: 20px;
+    pointer-events: none;
+    background: var(--frieze);
+    -webkit-mask: var(--motif) 0 0 / 30px 20px repeat-x;
+    mask: var(--motif) 0 0 / 30px 20px repeat-x
+}
+
+/* Le motif remplace les astérisques du bandeau de l'accueil. */
+html[data-theme] .ticker i {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    overflow: hidden;
+    color: transparent;
+    vertical-align: -4px;
+    background: var(--line);
+    -webkit-mask: var(--motif) center / contain no-repeat;
+    mask: var(--motif) center / contain no-repeat
+}
+
+/* Textes posés sur les fonds foncés ou de couleur. */
+html[data-theme] .shop-hero .eyebrow,
+html[data-theme] .shop-hero h1 em {
+    color: var(--line)
+}
+
+html[data-theme] .social-band .eyebrow {
+    color: var(--paper)
+}
+
+html[data-theme] .footer-legal {
+    border-top-color: var(--edge)
+}
+
+/* Six Nations : le rouge du drapeau sur les titres manuscrits des fonds clairs. */
+html[data-theme="six-nations"] .hero h1 em,
+html[data-theme="six-nations"] .collective h2 span,
+html[data-theme="six-nations"] .sponsors h2 span,
+html[data-theme="six-nations"] .contact h2 span,
+html[data-theme="six-nations"] .admin-page-main:not(.secret-santa-page) h1 span,
+[data-theme="six-nations"] .theme-preview-title em {
+    color: var(--glow)
+}
+
+/* La page d'inscription a sa propre couleur : elle suit le thème elle aussi. */
+html[data-theme] .auth-register .auth-aside {
+    background: linear-gradient(150deg, var(--ink), var(--ink-soft))
+}
+
+html[data-theme] .auth-register .auth-kicker,
+html[data-theme] .auth-aside h1 span,
+html[data-theme] .auth-register .auth-aside h1 span {
+    color: var(--line)
+}
+
+html[data-theme] .auth-aside-mark,
+html[data-theme] .auth-register .auth-aside-mark {
+    border-color: var(--line)
+}
+
+html[data-theme] .auth-aside-mark::after,
+html[data-theme] .auth-register .auth-aside-mark::after {
+    background: var(--line)
+}
+
+html[data-theme] .auth-register .auth-form-card > .eyebrow {
+    color: var(--turquoise)
+}
+
+html[data-theme] .auth-register .auth-form .button {
+    background: var(--turquoise);
+    border-color: var(--turquoise)
+}
+
+html[data-theme] .auth-register .auth-form .button:hover {
+    background: var(--deep-teal);
+    border-color: var(--deep-teal)
+}
+
+/* ===== Page d'administration « Thèmes » ===== */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 24px
+}
+
+.theme-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink)
+}
+
+.theme-card.is-active {
+    outline: 4px solid var(--turquoise);
+    outline-offset: 3px
+}
+
+.theme-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line)
+}
+
+.theme-preview::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--turquoise);
+    opacity: .12;
+    -webkit-mask: var(--wallpaper) 0 0 / 160px 160px;
+    mask: var(--wallpaper) 0 0 / 160px 160px
+}
+
+.theme-preview-header {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    font: 14px "Racing Sans One"
+}
+
+.theme-preview-header span {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 5px, 0 -5px
+}
+
+.theme-preview-body {
+    padding: 38px 16px 20px
+}
+
+.theme-preview-title {
+    margin: 0 0 14px;
+    font: 30px/1 "Racing Sans One"
+}
+
+.theme-preview-title em {
+    color: var(--turquoise);
+    font: 400 32px/1 "Pinyon Script"
+}
+
+.theme-preview-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background: var(--turquoise);
+    color: var(--paper);
+    font: 12px "Racing Sans One"
+}
+
+.theme-preview-band {
+    padding: 9px 16px;
+    background: var(--ink);
+    color: var(--line);
+    font: 500 10px "DM Sans";
+    letter-spacing: .13em
+}
+
+.theme-card[data-theme="habituel"] .theme-preview::before,
+.theme-card[data-theme="habituel"] .theme-preview-header::after {
+    display: none
+}
+
+.theme-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px 16px
+}
+
+.theme-card h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -.03em
+}
+
+.theme-card h2 + p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5
+}
+
+.theme-card form {
+    margin-top: auto
+}
+
+.theme-card .button {
+    width: 100%;
+    justify-content: center
+}
+
+.theme-card-status {
+    margin: 0 0 14px;
+    color: var(--turquoise);
+    font-weight: 700;
+    font-size: 14px
+}

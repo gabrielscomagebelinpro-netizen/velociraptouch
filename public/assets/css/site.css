@@ -9,7 +9,20 @@
     --deep-teal: #095b67;
     --navy: #163545;
     --red: #8b1d1d;
-    --black: #000
+    --black: #000;
+    /* Nuances reprises par les thèmes de l'année (voir themes.css). */
+    --soft: #7dbfc1;
+    --tint: #b8e1e2;
+    --tint-mid: #8ed4d5;
+    --vivid: #5ed0d4;
+    --edge: #0e7e8e;
+    --hairline: #b7d4d5;
+    --ink-soft: #20596a;
+    --kicker: #a9e3df;
+    --glow: #f0ad64;
+    --ink-rgb: 22, 53, 69;
+    --paper-rgb: 255, 251, 251;
+    --line-rgb: 1, 175, 181
 }
 
 /* Project typography */
@@ -45,7 +58,7 @@ h1 em, h2 span, .hero-art em {
 }
 
 .story-step {
-    border-top: 1px solid rgba(255, 251, 251, .35);
+    border-top: 1px solid rgba(var(--paper-rgb), .35);
     padding-top: 22px
 }
 
@@ -63,7 +76,7 @@ h1 em, h2 span, .hero-art em {
 }
 
 .story-step p:not(.eyebrow) {
-    color: #b8e1e2;
+    color: var(--tint);
     line-height: 1.65;
     margin: 0
 }
@@ -183,8 +196,8 @@ body {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 251, 251, .96);
-    box-shadow: 0 3px 14px rgba(22, 53, 69, .08);
+    background: rgba(var(--paper-rgb), .96);
+    box-shadow: 0 3px 14px rgba(var(--ink-rgb), .08);
     backdrop-filter: blur(8px)
 }
 
@@ -348,7 +361,7 @@ body {
 .size-guide {
     margin: 28px 0;
     border: 1px solid var(--line);
-    background: rgba(1, 175, 181, .06)
+    background: rgba(var(--line-rgb), .06)
 }
 
 .size-guide summary {
@@ -394,13 +407,13 @@ body {
 
 .size-guide-table th,
 .size-guide-table td {
-    border: 1px solid rgba(22, 53, 69, .2);
+    border: 1px solid rgba(var(--ink-rgb), .2);
     padding: 8px 10px;
     text-align: left
 }
 
 .size-guide-table thead th {
-    background: rgba(22, 53, 69, .08);
+    background: rgba(var(--ink-rgb), .08);
     font-weight: 700
 }
 
@@ -498,7 +511,7 @@ body {
 
 .sponsor-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 16px 30px rgba(22, 53, 69, .18)
+    box-shadow: 0 16px 30px rgba(var(--ink-rgb), .18)
 }
 
 /* Survol d'un événement : la date et le texte glissent (transform, fluide, sans recalcul de mise en page),
@@ -520,7 +533,7 @@ body {
     .event:hover,
     .event:focus-within {
         border-color: var(--line);
-        background-color: rgba(1, 175, 181, .06)
+        background-color: rgba(var(--line-rgb), .06)
     }
 
     .event:hover > .event-date,
@@ -597,7 +610,7 @@ body {
     font-size: 16px;
     line-height: 1.55;
     max-width: 390px;
-    color: #266d82
+    color: var(--muted)
 }
 
 .hero-actions {
@@ -627,7 +640,7 @@ body {
 
 .button-primary {
     background: var(--orange);
-    color: #fffbfb
+    color: var(--paper)
 }
 
 .button-primary:hover {
@@ -665,7 +678,7 @@ body {
     content: "";
     position: absolute;
     inset: -40%;
-    background: linear-gradient(120deg, transparent 35%, rgba(255, 251, 251, .2) 50%, transparent 65%);
+    background: linear-gradient(120deg, transparent 35%, rgba(var(--paper-rgb), .2) 50%, transparent 65%);
     transform: translateX(-65%) rotate(8deg);
     animation: hero-shine 8s ease-in-out 1.3s infinite;
     z-index: 2;
@@ -741,7 +754,7 @@ body {
     width: 125px;
     height: 125px;
     border-radius: 50%;
-    background: #fffbfb;
+    background: var(--paper);
     overflow: hidden;
     transform: rotate(12deg)
 }
@@ -755,7 +768,7 @@ body {
 
 .ticker {
     background: var(--orange);
-    color: #fffbfb;
+    color: var(--paper);
     white-space: nowrap;
     overflow: hidden;
     padding: 15px 0;
@@ -855,7 +868,7 @@ body {
 }
 
 .agenda .eyebrow {
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 .heading-row {
@@ -867,7 +880,7 @@ body {
 
 .agenda .button-outline {
     color: var(--paper);
-    border-color: #7dbfc1
+    border-color: var(--soft)
 }
 
 .event-album-page .section-heading {
@@ -895,8 +908,8 @@ body {
 
 .past-events {
     margin-top: 28px;
-    border-top: 1px solid #095b67;
-    border-bottom: 1px solid #095b67;
+    border-top: 1px solid var(--deep-teal);
+    border-bottom: 1px solid var(--deep-teal);
 }
 
 .past-events summary {
@@ -908,7 +921,7 @@ body {
 }
 
 .past-events-list {
-    border-top: 1px solid #095b67;
+    border-top: 1px solid var(--deep-teal);
 }
 
 .past-events-list .event {
@@ -930,7 +943,7 @@ body {
 }
 
 .events-list {
-    border-top: 1px solid #095b67
+    border-top: 1px solid var(--deep-teal)
 }
 
 .event {
@@ -938,7 +951,7 @@ body {
     grid-template-columns: 90px minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 35px;
-    border-bottom: 1px solid #095b67;
+    border-bottom: 1px solid var(--deep-teal);
     padding: 25px 0
 }
 
@@ -972,13 +985,13 @@ body {
 
 .event-main p {
     margin: 0;
-    color: #7dbfc1;
+    color: var(--soft);
     font-size: 12px
 }
 
 .event-tag {
     font: 10px "DM Sans";
-    border: 1px solid #0e7e8e;
+    border: 1px solid var(--edge);
     padding: 7px 10px;
     text-transform: uppercase
 }
@@ -1013,7 +1026,7 @@ body {
     color: var(--ink) !important;
     border: 2px solid var(--lime);
     border-radius: 4px;
-    box-shadow: 5px 5px 0 #095b67;
+    box-shadow: 5px 5px 0 var(--deep-teal);
     font: 700 12px "Barlow Condensed", "DM Sans", sans-serif;
     line-height: 1.1;
     letter-spacing: .06em;
@@ -1029,19 +1042,19 @@ body {
     color: var(--ink) !important;
     border-color: var(--paper);
     transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 #095b67
+    box-shadow: 7px 7px 0 var(--deep-teal)
 }
 
 .rsvp.rsvp-button:active {
     transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 #095b67
+    box-shadow: 2px 2px 0 var(--deep-teal)
 }
 
 .rsvp.confirmed {
     background: transparent;
     color: var(--paper) !important;
     border-color: var(--lime);
-    box-shadow: 5px 5px 0 #095b67
+    box-shadow: 5px 5px 0 var(--deep-teal)
 }
 
 .rsvp.confirmed:hover,
@@ -1086,13 +1099,13 @@ body {
 .attendance-table th,
 .attendance-table td {
     padding: 14px 12px;
-    border-bottom: 1px solid #095b67;
+    border-bottom: 1px solid var(--deep-teal);
     text-align: left;
     vertical-align: middle
 }
 
 .attendance-table th {
-    color: #7dbfc1;
+    color: var(--soft);
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: .06em
@@ -1105,7 +1118,7 @@ body {
 
 .attendance-empty {
     padding: 24px 0 6px;
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 @media (max-width: 700px) {
@@ -1129,7 +1142,7 @@ body {
 
     .attendance-table tr {
         display: block;
-        border-bottom: 1px solid #095b67;
+        border-bottom: 1px solid var(--deep-teal);
         padding: 12px 0
     }
 
@@ -1142,7 +1155,7 @@ body {
 
     .attendance-table td::before {
         content: attr(data-label);
-        color: #7dbfc1;
+        color: var(--soft);
         font-size: 10px;
         text-transform: uppercase
     }
@@ -1164,7 +1177,7 @@ body {
     min-width: 0;
     color: var(--ink);
     text-decoration: none;
-    border: 1px solid #b7d4d5;
+    border: 1px solid var(--hairline);
     background: #fff;
     transition: transform .15s ease, box-shadow .15s ease
 }
@@ -1242,12 +1255,12 @@ body {
 
 .empty-state {
     display: none;
-    color: #7dbfc1;
+    color: var(--soft);
     font-size: 14px
 }
 
 .journal {
-    background: #fffbfb
+    background: var(--paper)
 }
 
 .articles-grid {
@@ -1322,7 +1335,7 @@ body {
 }
 
 .social-band .eyebrow {
-    color: #095b67
+    color: var(--deep-teal)
 }
 
 .social-handle {
@@ -1465,7 +1478,7 @@ footer .brand {
 
 footer p {
     font-size: 12px;
-    color: #7dbfc1;
+    color: var(--soft);
     margin-right: auto
 }
 
@@ -1489,7 +1502,7 @@ footer div a {
 }
 
 .admin-panel::backdrop {
-    background: rgba(22, 53, 69, .7)
+    background: rgba(var(--ink-rgb), .7)
 }
 
 dialog {
@@ -1563,7 +1576,7 @@ dialog {
 }
 
 .social-band .eyebrow {
-    color: #095b67
+    color: var(--deep-teal)
 }
 
 .social-handle {
@@ -1683,7 +1696,7 @@ footer .brand {
 
 footer p {
     font-size: 12px;
-    color: #7dbfc1;
+    color: var(--soft);
     margin-right: auto
 }
 
@@ -1707,7 +1720,7 @@ footer div a {
 }
 
 .admin-panel::backdrop {
-    background: rgba(22, 53, 69, .7)
+    background: rgba(var(--ink-rgb), .7)
 }
 
 dialog {
@@ -1766,7 +1779,7 @@ dialog {
 
 .training-location {
     margin-top: 60px;
-    border: 1px solid #0e7e8e;
+    border: 1px solid var(--edge);
     padding: 28px;
     display: grid;
     grid-template-columns:1fr auto;
@@ -1781,7 +1794,7 @@ dialog {
 }
 
 .training-location p:not(.eyebrow) {
-    color: #8ed4d5;
+    color: var(--tint-mid);
     font-size: 13px;
     margin: 0
 }
@@ -1794,7 +1807,7 @@ dialog {
 
 .agenda .map-actions .button-outline {
     color: var(--paper);
-    border-color: #7dbfc1
+    border-color: var(--soft)
 }
 
 .training-location iframe {
@@ -1814,7 +1827,7 @@ dialog {
     justify-content: center;
     gap: 16px;
     padding: 24px;
-    border: 1px dashed #0e7e8e
+    border: 1px dashed var(--edge)
 }
 
 .training-location .map-consent p {
@@ -1822,17 +1835,17 @@ dialog {
 }
 
 .map-consent a {
-    color: #8ed4d5
+    color: var(--tint-mid)
 }
 
 .agenda .map-consent .button-outline {
     color: var(--paper);
-    border-color: #7dbfc1
+    border-color: var(--soft)
 }
 
 .image-rights {
     margin-top: 24px;
-    border: 1px solid #0e7e8e;
+    border: 1px solid var(--edge);
     padding: 28px;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1859,7 +1872,7 @@ dialog {
 }
 
 .image-rights p:not(.eyebrow) {
-    color: #8ed4d5;
+    color: var(--tint-mid);
     font-size: 13px;
     max-width: 560px;
     margin: 0 0 18px
@@ -1913,7 +1926,7 @@ dialog {
 }
 
 .sponsor-logo {
-    background: #163545;
+    background: var(--ink);
     display: grid;
     place-items: center;
     padding: 25px
@@ -1953,7 +1966,7 @@ dialog {
 }
 
 .sponsor-details > p:not(.eyebrow) {
-    color: #b8e1e2;
+    color: var(--tint);
     margin: 0 0 28px
 }
 
@@ -1967,7 +1980,7 @@ dialog {
 
 .sponsor-note {
     font: 11px "DM Sans";
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 .sponsor-grid {
@@ -2257,21 +2270,21 @@ dialog {
 .hero-art-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(9, 91, 103, .15), rgba(22, 53, 69, .64))
+    background: linear-gradient(135deg, rgba(9, 91, 103, .15), rgba(var(--ink-rgb), .64))
 }
 
 .hero-art {
-    background: #266d82
+    background: var(--muted)
 }
 
 .hero-art .art-label, .hero-art .art-caption {
     z-index: 1;
-    color: #fffbfb;
+    color: var(--paper);
     text-shadow: 0 1px 8px rgba(0, 0, 0, .35)
 }
 
 .hero-art .art-label strong {
-    color: #01afb5
+    color: var(--line)
 }
 
 .brand-logo {
@@ -2280,7 +2293,7 @@ dialog {
     height: 70px;
     border-radius: 50%;
     overflow: hidden;
-    background: #fffbfb;
+    background: var(--paper);
     border: 2px solid var(--ink)
 }
 
@@ -2308,7 +2321,7 @@ dialog {
     align-items: center;
     justify-content: center;
     padding: 5vw;
-    background: rgba(22, 53, 69, .9)
+    background: rgba(var(--ink-rgb), .9)
 }
 
 .lightbox.is-open {
@@ -2319,7 +2332,7 @@ dialog {
     max-width: 90vw;
     max-height: 90vh;
     object-fit: contain;
-    background: #fffbfb
+    background: var(--paper)
 }
 
 .lightbox-close {
@@ -2328,7 +2341,7 @@ dialog {
     right: 30px;
     border: 0;
     background: transparent;
-    color: #fffbfb;
+    color: var(--paper);
     font-size: 42px;
     line-height: 1;
     cursor: pointer
@@ -2595,10 +2608,10 @@ dialog {
 }
 
 .admin-card {
-    background: #fffbfb;
+    background: var(--paper);
     border: 1px solid var(--line);
     padding: clamp(24px, 3vw, 38px);
-    box-shadow: 0 12px 30px rgba(22, 53, 69, .04)
+    box-shadow: 0 12px 30px rgba(var(--ink-rgb), .04)
 }
 
 .admin-card h2 {
@@ -2696,7 +2709,7 @@ dialog {
     margin: 0;
     padding: 13px 14px;
     border: 1px solid var(--line);
-    background: rgba(1, 175, 181, .05);
+    background: rgba(var(--line-rgb), .05);
     color: var(--ink);
     font: 13px "DM Sans";
     text-transform: none;
@@ -2738,7 +2751,7 @@ dialog {
     min-width: 0;
     padding: 20px;
     border: 1px solid var(--line);
-    background: #fffbfb;
+    background: var(--paper);
 }
 
 .admin-product-form .admin-form-actions {
@@ -2890,7 +2903,7 @@ dialog {
     position: relative;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #b7d4d5;
+    border: 1px solid var(--hairline);
     background: #fff;
 }
 
@@ -2999,7 +3012,7 @@ dialog {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    background: #fffbfb;
+    background: var(--paper);
 }
 
 .event-photo-grid figure {
@@ -3205,7 +3218,7 @@ dialog {
 
 .shop-hero p:not(.eyebrow) {
     max-width: 470px;
-    color: #b8e1e2;
+    color: var(--tint);
     line-height: 1.5
 }
 
@@ -3213,7 +3226,7 @@ dialog {
     width: 190px;
     height: 190px;
     border-radius: 50%;
-    background: #fffbfb;
+    background: var(--paper);
     overflow: hidden;
     transform: rotate(10deg);
     flex-shrink: 0;
@@ -3247,7 +3260,7 @@ dialog {
 }
 
 .product-card {
-    background: #fffbfb;
+    background: var(--paper);
     border: 1px solid var(--line);
     display: flex;
     flex-direction: column;
@@ -3330,7 +3343,7 @@ dialog {
 
 .product-art-orange {
     background: var(--orange);
-    color: #fffbfb
+    color: var(--paper)
 }
 
 .product-art-lime {
@@ -3389,7 +3402,7 @@ dialog {
     grid-column: 1 / -1;
     padding: clamp(32px, 6vw, 72px) clamp(22px, 5vw, 64px);
     border: 1px solid var(--line);
-    background: rgba(1, 175, 181, .06);
+    background: rgba(var(--line-rgb), .06);
     text-align: center;
 }
 
@@ -3414,7 +3427,7 @@ dialog {
 }
 
 .shop-equipment {
-    background: #fffbfb
+    background: var(--paper)
 }
 
 .equipment-grid {
@@ -3553,7 +3566,7 @@ dialog {
     top: 72px;
     background: var(--paper);
     clip-path: polygon(22% 0, 38% 13%, 62% 13%, 78% 0, 100% 20%, 82% 37%, 76% 27%, 76% 100%, 24% 100%, 24% 27%, 18% 37%, 0 20%);
-    filter: drop-shadow(8px 10px 0 rgba(22, 53, 69, .18));
+    filter: drop-shadow(8px 10px 0 rgba(var(--ink-rgb), .18));
     z-index: -1
 }
 
@@ -3579,7 +3592,7 @@ dialog {
     top: 95px;
     background: var(--ink);
     clip-path: polygon(8% 0, 92% 0, 100% 100%, 58% 100%, 50% 48%, 42% 100%, 0 100%);
-    filter: drop-shadow(8px 10px 0 rgba(22, 53, 69, .18));
+    filter: drop-shadow(8px 10px 0 rgba(var(--ink-rgb), .18));
     z-index: -1
 }
 
@@ -4246,7 +4259,7 @@ footer a,
     align-items: center;
     gap: 8px 22px;
     font-size: 12px;
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 .footer-legal span {
@@ -4320,7 +4333,7 @@ footer a,
 }
 
 .legal-table th {
-    background: rgba(22, 53, 69, .06);
+    background: rgba(var(--ink-rgb), .06);
     font-weight: 600
 }
 
@@ -4341,7 +4354,7 @@ footer a,
 .site-flash {
     margin: 0;
     padding: 14px 5vw;
-    background: rgba(1, 175, 181, .1)
+    background: rgba(var(--line-rgb), .1)
 }
 
 @media (max-width: 760px) {
@@ -4403,10 +4416,10 @@ footer a,
 .sponsor-card,
 footer,
 .footer-legal {
-    --turquoise: #01afb5;
-    --orange: #01afb5;
-    --lime: #01afb5;
-    --teal: #01afb5
+    --turquoise: var(--line);
+    --orange: var(--line);
+    --lime: var(--line);
+    --teal: var(--line)
 }
 
 /* Lien « Itinéraire » : il était bleu foncé sur fond bleu foncé (invisible). */
@@ -4416,7 +4429,7 @@ footer,
 
 /* Texte posé sur la photo d'accueil : couleur plus claire et ombre renforcée pour rester lisible. */
 .hero-art .art-label strong {
-    color: #5ed0d4
+    color: var(--vivid)
 }
 
 .hero-art .art-label,
@@ -4589,7 +4602,7 @@ main:focus {
 /* ===== Planning du mois (section Agenda) ===== */
 .month-calendar {
     margin-bottom: 55px;
-    border: 1px solid #095b67;
+    border: 1px solid var(--deep-teal);
     padding: 22px
 }
 
@@ -4614,7 +4627,7 @@ main:focus {
 .month-calendar-nav {
     width: 40px;
     height: 40px;
-    border: 1px solid #7dbfc1;
+    border: 1px solid var(--soft);
     background: transparent;
     color: var(--paper);
     font: 700 22px/1 "DM Sans";
@@ -4643,7 +4656,7 @@ main:focus {
     margin-bottom: 4px;
     font: 11px "DM Sans";
     text-transform: uppercase;
-    color: #7dbfc1;
+    color: var(--soft);
     text-align: center
 }
 
@@ -4678,7 +4691,7 @@ main:focus {
 
 .month-calendar-number {
     font: 600 13px "DM Sans";
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 .month-calendar-day.is-today .month-calendar-number,
@@ -4732,7 +4745,7 @@ a.month-calendar-event.is-past:hover {
 }
 
 @keyframes event-highlight {
-    0%, 40% { background: rgba(1, 175, 181, .22) }
+    0%, 40% { background: rgba(var(--line-rgb), .22) }
     100% { background: transparent }
 }
 
@@ -4890,7 +4903,7 @@ a.month-calendar-event.is-past:hover {
 
 .button-danger:hover {
     background: #a12d2d;
-    color: #fffbfb
+    color: var(--paper)
 }
 
 /* Page utilisateurs : une seule action, alignée à droite. */
@@ -5325,9 +5338,9 @@ a.month-calendar-event.is-past:hover {
     grid-template-columns: minmax(270px, .82fr) minmax(0, 1.18fr);
     align-items: stretch;
     margin-top: 24px;
-    background: #fffbfb;
+    background: var(--paper);
     border: 1px solid var(--line);
-    box-shadow: 0 22px 60px rgba(22, 53, 69, .1)
+    box-shadow: 0 22px 60px rgba(var(--ink-rgb), .1)
 }
 
 .auth-aside {
@@ -5338,8 +5351,8 @@ a.month-calendar-event.is-past:hover {
     justify-content: center;
     min-height: 490px;
     padding: clamp(30px, 5vw, 58px);
-    background: linear-gradient(150deg, #163545, #20596a);
-    color: #fffbfb
+    background: linear-gradient(150deg, var(--ink), var(--ink-soft));
+    color: var(--paper)
 }
 
 .auth-aside::before,
@@ -5369,7 +5382,7 @@ a.month-calendar-event.is-past:hover {
     position: relative;
     z-index: 1;
     margin: 0 0 18px;
-    color: #a9e3df;
+    color: var(--kicker);
     font: 600 13px "DM Sans", sans-serif;
     letter-spacing: .14em;
     text-transform: uppercase
@@ -5379,13 +5392,13 @@ a.month-calendar-event.is-past:hover {
     position: relative;
     z-index: 1;
     margin: 0;
-    color: #fffbfb;
+    color: var(--paper);
     font-size: clamp(42px, 5vw, 64px);
     line-height: .98
 }
 
 .auth-aside h1 span {
-    color: #f0ad64
+    color: var(--glow)
 }
 
 .auth-aside > p:last-of-type {
@@ -5416,7 +5429,7 @@ a.month-calendar-event.is-past:hover {
     top: 50%;
     width: 1px;
     height: 36px;
-    background: #f0ad64;
+    background: var(--glow);
     transform: translate(-50%, -50%)
 }
 
@@ -5494,7 +5507,7 @@ a.month-calendar-event.is-past:hover {
 .auth-form > input:focus,
 .auth-form > .password-field input:focus {
     border-color: var(--teal);
-    outline: 3px solid rgba(1, 175, 181, .16);
+    outline: 3px solid rgba(var(--line-rgb), .16);
     outline-offset: 0
 }
 
@@ -5625,13 +5638,13 @@ a.month-calendar-event.is-past:hover {
     width: min(420px, calc(100vw - 32px));
     padding: 28px;
     border: 1px solid var(--line);
-    background: #fffbfb;
+    background: var(--paper);
     color: var(--ink);
-    box-shadow: 0 20px 50px rgba(22, 53, 69, .2)
+    box-shadow: 0 20px 50px rgba(var(--ink-rgb), .2)
 }
 
 .confirm-dialog::backdrop {
-    background: rgba(22, 53, 69, .45)
+    background: rgba(var(--ink-rgb), .45)
 }
 
 .confirm-dialog-message {
@@ -5659,7 +5672,7 @@ a.month-calendar-event.is-past:hover {
 
 .join .eyebrow,
 .join-lead {
-    color: #7dbfc1
+    color: var(--soft)
 }
 
 .join-lead {
@@ -5701,7 +5714,7 @@ a.month-calendar-event.is-past:hover {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    border-top: 1px solid rgba(255, 251, 251, .35);
+    border-top: 1px solid rgba(var(--paper-rgb), .35);
     padding-top: 22px
 }
 
@@ -5718,14 +5731,14 @@ a.month-calendar-event.is-past:hover {
 
 .join-step p:not(.eyebrow),
 .join-card p:not(.eyebrow) {
-    color: #b8e1e2;
+    color: var(--tint);
     line-height: 1.65;
     margin: 0 0 22px
 }
 
 .join .button-outline {
     color: var(--paper);
-    border-color: #7dbfc1;
+    border-color: var(--soft);
     margin-top: auto
 }
 
@@ -5748,7 +5761,7 @@ a.month-calendar-event.is-past:hover {
 }
 
 .join-prices dd {
-    color: #b8e1e2;
+    color: var(--tint);
     line-height: 1.5;
     margin: 0
 }
@@ -5759,7 +5772,7 @@ a.month-calendar-event.is-past:hover {
     align-items: center;
     gap: 32px;
     margin-top: 60px;
-    border: 1px solid #0e7e8e;
+    border: 1px solid var(--edge);
     padding: 28px
 }
 
@@ -6391,11 +6404,11 @@ a.month-calendar-event.is-past:hover {
     padding: 2px 0 2px 30px;
     background: none;
     border: 0;
-    color: rgba(255, 251, 251, .72) !important;
+    color: rgba(var(--paper-rgb), .72) !important;
     font: 500 12px "Barlow Condensed", "DM Sans", sans-serif !important;
     letter-spacing: .06em;
     text-decoration: underline;
-    text-decoration-color: rgba(255, 251, 251, .35);
+    text-decoration-color: rgba(var(--paper-rgb), .35);
     text-underline-offset: 4px;
     cursor: pointer;
     transition: color .2s ease, text-decoration-color .2s ease
@@ -6415,7 +6428,7 @@ a.month-calendar-event.is-past:hover {
 /* Ligne de l'événement auquel on participe : liseré et léger fond turquoise. */
 .event.is-attending {
     position: relative;
-    background: linear-gradient(90deg, rgba(1, 175, 181, .12), rgba(1, 175, 181, 0) 70%)
+    background: linear-gradient(90deg, rgba(var(--line-rgb), .12), rgba(var(--line-rgb), 0) 70%)
 }
 
 .event.is-attending::before {
@@ -6562,7 +6575,7 @@ a.month-calendar-event.is-past:hover {
 
 .main-nav.open {
     animation: menu-panel-open .38s cubic-bezier(.22, 1, .36, 1) both;
-    box-shadow: 0 18px 40px rgba(22, 53, 69, .14)
+    box-shadow: 0 18px 40px rgba(var(--ink-rgb), .14)
 }
 
 .main-nav.open.is-closing {

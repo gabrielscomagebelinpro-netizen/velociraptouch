@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration — Thèmes{% endblock %}
+
+{% macro card(slug, name, period, active) %}
+<article class="theme-card{{ active ? ' is-active' }}" data-theme="{{ slug ?: 'habituel' }}">
+    <div class="theme-preview" aria-hidden="true">
+        <div class="theme-preview-header">VÉLOCIRAPTOUCH <span></span></div>
+        <div class="theme-preview-body">
+            <p class="theme-preview-title">On court. <em>On joue.</em></p>
+            <span class="theme-preview-button">Voir l’agenda</span>
+        </div>
+        <div class="theme-preview-band">CONVIVIALITÉ · AMITIÉ · MIXITÉ</div>
+    </div>
+    <div class="theme-card-copy">
+        <h2>{{ name }}</h2>
+        <p>{{ period }}</p>
+        {% if active %}<p class="theme-card-status">✓ Appliqué au site</p>{% endif %}
+        {% if slug or not active %}
+        <form method="post" action="{{ path('admin_theme_activate') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('site-theme') }}">
+            <input type="hidden" name="theme" value="{{ active ? '' : slug }}">
+            <button class="button {{ active ? 'button-outline' : 'button-primary' }}" type="submit" aria-label="{{ active ? 'Désactiver' : 'Activer' }} : {{ name }}">{{ active ? 'Désactiver' : 'Activer' }}</button>
+        </form>
+        {% endif %}
+    </div>
+</article>
+{% endmacro %}
+
+{% block body %}
+<main id="contenu" tabindex="-1" class="admin-page-main">
+    <div class="page-topbar">
+        <p class="eyebrow">Espace administration</p>
+        <a class="button button-outline page-back" href="{{ path('site_home') }}">← Accueil</a>
+    </div>
+    <div class="admin-page-header">
+        <div>
+            <h1>Changer <span>de thème.</span></h1>
+            <p class="admin-page-intro">Habille tout le site aux couleurs du moment. Un seul thème s’applique à la fois : en activer un remplace le précédent, le désactiver rétablit le style habituel.</p>
+        </div>
+    </div>
+    {% include 'admin/_tabs.html.twig' with {active: 'admin_themes'} %}
+    {% for message in app.flashes('success') %}<p class="form-note">{{ message }}</p>{% endfor %}
+
+    <div class="theme-grid">
+        {{ _self.card('', 'Style habituel', 'Toute l’année', active_theme is null) }}
+        {% for slug, theme in themes %}
+            {{ _self.card(slug, theme[0], theme[1], active_theme == slug) }}
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

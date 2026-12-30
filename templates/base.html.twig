@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr"{% if site_theme() %} data-theme="{{ site_theme() }}"{% endif %}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="/assets/images/app/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Vélociraptouch" />
     <meta name="application-name" content="Vélociraptouch" />
-    <meta name="theme-color" content="#163545" />
+    <meta name="theme-color" content="{{ site_theme_color() }}" />
     {# RGPD : polices hébergées localement, aucune ressource tierce chargée sans consentement. #}
     {# Préchargement des 4 polices du site : elles arrivent avant le premier affichage, sans passer
        quelques millisecondes par une police de secours (visible surtout dans l'administration). #}
@@ -21,6 +21,7 @@
     <link rel="preload" href="/assets/fonts/pinyon-script-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{{ versioned_asset('/assets/css/fonts.css') }}" />
     <link rel="stylesheet" href="{{ versioned_asset('/assets/css/site.css') }}" />
+    <link rel="stylesheet" href="{{ versioned_asset('/assets/css/themes.css') }}" />
     {% block stylesheets %}{% endblock %}
   </head>
   <body>
@@ -59,6 +60,7 @@
         {% endif %}
       </nav>
     </header>
+    {% if site_theme() %}<div class="theme-frieze" aria-hidden="true"></div>{% endif %}
 
     {% for message in app.flashes('account') %}<p class="form-note site-flash">{{ message }}</p>{% endfor %}
     {% block body %}{% endblock %}
